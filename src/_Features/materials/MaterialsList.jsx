@@ -3,6 +3,7 @@ import materials from "./MaterialData.js";
 import MaterialsTable from "./MaterialsTable.jsx";
 import MaterialsGrid from "./MaterialsGrid.jsx";
 import ViewModeChooser from "./ViewModeChooser.jsx";
+import MaterialForm from "./MaterialForm.jsx";
 
 function MaterialsList() {
     const [mData,setMData]=useState([]);
@@ -27,6 +28,7 @@ function MaterialsList() {
             <h1>
                 רשימת חומרים
             </h1>
+            <MaterialForm />
             <ViewModeChooser 
                 isTableView={isTableView}
                 ToggleFunc={ToggleView}
