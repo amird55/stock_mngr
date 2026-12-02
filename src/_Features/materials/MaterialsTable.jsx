@@ -2,11 +2,12 @@ import React from 'react';
 import style from "./MaterialsTable.module.css"
 import { FaTrash } from "react-icons/fa";
 
-function MaterialsTable({mData,deleteFunc}) {
+function MaterialsTable({mData,deleteFunc,editFunc}) {
     return (
         <table className={style.materials_table}>
             <thead>
             <tr>
+                <th></th>
                 <th>שם</th>
                 <th>כמות</th>
                 <th></th>
@@ -15,6 +16,11 @@ function MaterialsTable({mData,deleteFunc}) {
             <tbody>
             {mData.map((item, index) => (
                 <tr key={index}>
+                    <td>
+                        <button onClick={()=>editFunc(item)}>
+                            עריכה
+                        </button>
+                    </td>
                     <td>{item.name}</td>
                     <td>{item.Qty}</td>
                     <td>

@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import styles from './MaterialForm.module.css'
 
-function MaterialForm({addMaterial}) {
+function MaterialForm({addMaterial,MaterialData}) {
     const [formData, setFormData] = useState({name:''  ,Qty:''});
     const handleChange = (name,val) => {
         let newForm = {...formData};
@@ -12,6 +12,10 @@ function MaterialForm({addMaterial}) {
         addMaterial(formData);
         setFormData({name:''  ,Qty:''});
     }
+    useEffect(() => {
+        setFormData(MaterialData);
+    },[MaterialData])
+    
     return (
         <>
             <div>
