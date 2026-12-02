@@ -17,7 +17,7 @@ function MaterialsTable({mData,deleteFunc,editFunc}) {
             {mData.map((item, index) => (
                 <tr key={index}>
                     <td>
-                        <button onClick={()=>editFunc(item)}>
+                        <button onClick={()=>editFunc(item,index)}>
                             עריכה
                         </button>
                     </td>

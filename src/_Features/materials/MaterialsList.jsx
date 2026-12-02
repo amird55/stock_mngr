@@ -12,11 +12,17 @@ function MaterialsList() {
     },[])
     const addMaterial = (formData)=>{
         let newMaterial = [...mData];
-        newMaterial.push(formData);
+        let index=formData.id ?? -1;
+        if (index <  0) {
+            newMaterial.push(formData);
+        } else {
+            newMaterial[index] = formData;
+        }
         setMData(newMaterial);
     }
     const [itemToEdit,setItemToEdit]=useState({id:-1, name:''  ,Qty:''});
-    const editMaterial = (item)=>{
+    const sendEditData = (item,index)=>{
+        item.id = index;
         setItemToEdit(item);
     }
     let initVal=localStorage.getItem('viewMode');
@@ -43,7 +49,7 @@ function MaterialsList() {
                 ToggleFunc={ToggleView}
                 />
             {!isTableView && <MaterialsGrid mData={mData}  deleteFunc={deleteMaterial} />}
-            { isTableView && <MaterialsTable mData={mData} editFunc={editMaterial} deleteFunc={deleteMaterial} />}
+            { isTableView && <MaterialsTable mData={mData} editFunc={sendEditData} deleteFunc={deleteMaterial} />}
         </>
     );
 }
