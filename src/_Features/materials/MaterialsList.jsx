@@ -10,6 +10,11 @@ function MaterialsList() {
     useEffect(()=>{
         setMData([...materials , {name:'מלח'  ,Qty:4}]);
     },[])
+    const addMaterial = (formData)=>{
+        let newMaterial = [...mData];
+        newMaterial.push(formData);
+        setMData(newMaterial);
+    }
     let initVal=localStorage.getItem('viewMode');
     initVal=initVal? JSON.parse(initVal):true;
     const [isTableView, setIsTableView] = useState(initVal);
@@ -28,7 +33,7 @@ function MaterialsList() {
             <h1>
                 רשימת חומרים
             </h1>
-            <MaterialForm />
+            <MaterialForm addMaterial={addMaterial} />
             <ViewModeChooser 
                 isTableView={isTableView}
                 ToggleFunc={ToggleView}
