@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import styles from "./CategoryForm.module.css";
 
-function CategoryForm({addMaterial,initData}) {
+function CategoryForm({addMaterial,initData,hideForm}) {
     const [formData, setFormData] = useState({});
     useEffect(() => {
         setFormData(initData);
@@ -29,6 +29,10 @@ function CategoryForm({addMaterial,initData}) {
             <div>
                 <label htmlFor=""></label>
                 <button onClick={()=>{sendForm()}}>שמירה</button>
+            </div>
+            <div>
+                <label htmlFor=""></label>
+                <button onClick={()=>{hideForm()}}>ביטול</button>
             </div>
 
         </>

@@ -9,6 +9,9 @@ function CategoryList(props) {
         setItemToEdit({id:-1,name:'',Color:''});
         setShowForm(true);
     }
+    const hideForm = () => {
+        setShowForm(false);
+    }
     const [cats,setCats]=useState([]);
     useEffect(() => {
         setCats(CategData);
@@ -37,7 +40,7 @@ function CategoryList(props) {
 
     return (
         <>
-            {showForm && <CategoryForm addMaterial={addCateg} initData={itemToEdit}/>}
+            {showForm && <CategoryForm addMaterial={addCateg} initData={itemToEdit} hideForm={hideForm}/>}
             <h1>קטגוריות
                 <button onClick={()=>showAddForm()} >
                     הוספה
