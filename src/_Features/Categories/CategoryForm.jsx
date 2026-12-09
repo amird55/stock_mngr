@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import styles from "./CategoryForm.module.css";
 
-function CategoryForm({addMaterial}) {
+function CategoryForm({addMaterial,initData}) {
     const [formData, setFormData] = useState({});
     useEffect(() => {
-        setFormData({id:-1,name:'',Color:''});
-    }, []);
+        setFormData(initData);
+    }, [initData]);
     const handleChange = (name,val) => {
         let newForm = {...formData};
         newForm[name] = val;

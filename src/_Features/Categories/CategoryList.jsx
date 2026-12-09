@@ -4,6 +4,11 @@ import {FaTrash} from "react-icons/fa";
 import CategoryForm from "./CategoryForm.jsx"; 
 
 function CategoryList(props) {
+    const [showForm, setShowForm] = useState(false);
+    const showAddForm = () => {
+        setItemToEdit({id:-1,name:'',Color:''});
+        setShowForm(true);
+    }
     const [cats,setCats]=useState([]);
     useEffect(() => {
         setCats(CategData);
@@ -17,19 +22,31 @@ function CategoryList(props) {
         if (index <  0) {
             newCats.push(formData);
         } else {
-            // newMaterial[index] = formData;
+            newCats[index] = formData;
         }
         setCats(newCats);
-        // setShowForm(false);
+        setShowForm(false);
     }
     
+    const [itemToEdit,setItemToEdit]=useState({id:-1,name:'',Color:''});
+    const sendEditData = (item,index)=>{
+        item.id = index;
+        setItemToEdit(item);
+        setShowForm(true);
+    }
+
     return (
         <>
-            <CategoryForm addMaterial={addCateg}/>
-            <h1>קטגוריות</h1>
+            {showForm && <CategoryForm addMaterial={addCateg} initData={itemToEdit}/>}
+            <h1>קטגוריות
+                <button onClick={()=>showAddForm()} >
+                    הוספה
+                </button>
+            </h1>
             <table style={{width:"100%",textAlign:"center",fontWeight:"bold"}}>
                 <thead>
                 <tr>
+                    <th></th>
                     <th>שם</th>
                     <th></th>
                 </tr>
@@ -37,6 +54,11 @@ function CategoryList(props) {
                 <tbody>
                     {cats.map((cat,index)=>
                         <tr style={{backgroundColor:`${cat.Color}`}}>
+                            <td>
+                                <button onClick={()=>sendEditData(cat,index)}>
+                                    עריכה
+                                </button>
+                            </td>
                             <td style={{padding:"10px",color:"white"}}>
                                 {cat.name}
                             </td>
