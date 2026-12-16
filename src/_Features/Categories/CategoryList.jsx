@@ -31,6 +31,13 @@ function CategoryList(props) {
         setShowForm(false);
     }
     
+    let filteredCats = [...cats];
+    const [searchTerm,setSearchTerm]=useState("");
+    const ChangeFilter = (val)=>{
+        setSearchTerm(val);
+    }
+    filteredCats = filteredCats.filter(cat => cat.name.includes(searchTerm));
+    
     const [itemToEdit,setItemToEdit]=useState({id:-1,name:'',Color:''});
     const sendEditData = (item,index)=>{
         item.id = index;
@@ -46,6 +53,7 @@ function CategoryList(props) {
                     הוספה
                 </button>
             </h1>
+            <input type="text" value={searchTerm} onChange={(e)=>ChangeFilter(e.target.value)} />
             <table style={{width:"100%",textAlign:"center",fontWeight:"bold"}}>
                 <thead>
                 <tr>
@@ -55,7 +63,7 @@ function CategoryList(props) {
                 </tr>
                 </thead>
                 <tbody>
-                    {cats.map((cat,index)=>
+                    {filteredCats.map((cat,index)=>
                         <tr style={{backgroundColor:`${cat.Color}`}}>
                             <td>
                                 <button onClick={()=>sendEditData(cat,index)}>
