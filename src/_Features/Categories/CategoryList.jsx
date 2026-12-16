@@ -38,6 +38,14 @@ function CategoryList(props) {
     }
     filteredCats = filteredCats.filter(cat => cat.name.includes(searchTerm));
     
+    const [sortOrder,setSortOrder]=useState("asc");
+    filteredCats = filteredCats.sort(
+        (a,b)=>
+            sortOrder==="asc"?
+                a.name.localeCompare(b.name):
+                b.name.localeCompare(a.name)
+    );
+    
     const [itemToEdit,setItemToEdit]=useState({id:-1,name:'',Color:''});
     const sendEditData = (item,index)=>{
         item.id = index;
@@ -53,7 +61,17 @@ function CategoryList(props) {
                     הוספה
                 </button>
             </h1>
-            <input type="text" value={searchTerm} onChange={(e)=>ChangeFilter(e.target.value)} />
+            <div>
+                <input type="text" value={searchTerm} onChange={(e)=>ChangeFilter(e.target.value)} />
+            </div>
+            <div>
+                {(sortOrder==="desc") && <button onClick={() => setSortOrder("asc")}>
+                    סדר עולה
+                </button>}
+                {(sortOrder==="asc") && <button onClick={() => setSortOrder("desc")}>
+                    סדר יורד
+                </button>}
+            </div>
             <table style={{width:"100%",textAlign:"center",fontWeight:"bold"}}>
                 <thead>
                 <tr>

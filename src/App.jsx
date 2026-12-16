@@ -6,8 +6,8 @@ function App() {
 
   return (
     <>
-        {/*<CategoryList />*/}
-      <MaterialsList />
+        <CategoryList />
+      {/*<MaterialsList />*/}
     </>
   )
 }
